@@ -1,0 +1,30 @@
+name: walrestart proof
+
+on:
+  push:
+    branches: [ "walrestart-proof" ]
+
+jobs:
+  walrestart:
+    name: walrestart.test, ${{ matrix.guard }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        guard: [ "with the fix", "fix removed" ]
+    defaults:
+      run:
+        working-directory: libsql-sqlite3
+    steps:
+    - uses: actions/checkout@v4
+    - name: get TCL
+      run: sudo apt-get install -y tcl8.6-dev
+    - name: Remove only the salt check
+      if: matrix.guard == 'fix removed'
+      run: |
+        sed -i 's/if( 0==bChg ){/(void)bChg; if( 1 ){/' src/wal.c
+        git diff --exit-code -- src/wal.c && exit 1 || true
+    - name: Build testfixture
+      run: ./configure && make testfixture
+    - name: Run walrestart.test
+      run: ./testfixture test/walrestart.test
