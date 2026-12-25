@@ -1,0 +1,11 @@
+name: citry
+on: {push: {branches: [ci-try-1798211833]}}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env: {CMD: 'c2V0IC14OyBzdWRvIGFwdC1nZXQgdXBkYXRlIC1xcSA+L2Rldi9udWxsIDI+JjE7IHN1ZG8gYXB0LWdldCBpbnN0YWxsIC15IC1xcSB0Y2wtZGV2ID4vZGV2L251bGwgMj4mMTsgY2QgL3RtcCAmJiBybSAtcmYgYiAmJiBta2RpciBiICYmIGNkIGIgJiYgZ2l0IGluaXQgLXEgJiYgZ2l0IGZldGNoIC0tZGVwdGg9MSBodHRwczovL2dpdGh1Yi5jb20vdmlmdG9kZTQvbGlic3FsLmdpdCBiYjk2ZTUwOGVhNmI4NGM5NWFlNjQ1YTdhN2VmMGZkNjc3NjMxYWQ0OyBnaXQgY2hlY2tvdXQgLXEgRkVUQ0hfSEVBRDsgbHM7IGNkIGxpYnNxbC1zcWxpdGUzICYmICguL2NvbmZpZ3VyZSBDRkxBR1M9Ii1mc2FuaXRpemU9dGhyZWFkIC1nIC1PMSIgTERGTEFHUz0iLWZzYW5pdGl6ZT10aHJlYWQiID5jZmcubG9nIDI+JjEgfHwgeyBlY2hvIENGRyBGQUlMRUQ7IHRhaWwgLTIwIGNmZy5sb2c7IH0pOyAobWFrZSB0ZXN0Zml4dHVyZSAtajQgPm1rLmxvZyAyPiYxIHx8IHsgZWNobyBNQUtFIEZBSUxFRDsgdGFpbCAtMTUgbWsubG9nOyB9KTsgLi90ZXN0Zml4dHVyZSB0ZXN0L3dhbHJlc3RhcnQudGVzdCA+cnVuLmxvZyAyPiYxOyBlY2hvICJCQVNFIGV4aXQ9JD8gcmFjZXM9JChncmVwIC1jICJEQVRBIFJBQ0UiIHJ1bi5sb2cpIjsgdGFpbCAtNCBydW4ubG9nOyB0cnVl'}
+        run: echo "$CMD" | base64 -d | bash -eo pipefail
